@@ -39,7 +39,7 @@ multidict==7.2.1
 murmurhash==1.0.16
 numpy==2.4.6
 opentelemetry-api==1.45.2
-packaging==26.3
+packaging==26.4
 pefile==2024.8.26
 pillow==13.0.0
 pluggy==1.7.0
