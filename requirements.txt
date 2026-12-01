@@ -14,7 +14,7 @@
 # fastapi 0.162.0→0.162.2（patch）、click 8.5.0→8.5.1、pydantic-core 2.50.2→2.50.4、
 # typer 0.27.3→0.28.0、typing-inspection 0.4.4→0.4.5。风险面：fastapi 仅 patch 级；
 # typer 0.28 为 minor，本仓库只在工具脚本里用它做 CLI 参数解析（无 Typer app 注册面）。
-fastapi==0.162.2
+fastapi==0.165.0
 starlette==1.10.0
 uvicorn>=0.54.0
 spacy>=3.8.18
