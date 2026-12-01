@@ -589,6 +589,7 @@ def test_local_hook_skips_structure_by_default() -> None:
     assert '"${DFS_STRUCTURE_LOCAL:-0}" = "1"' in hook, (
         "structure 必须由 DFS_STRUCTURE_LOCAL=1 显式开启，默认关闭"
     )
+    assert 'bash "$ADOPTED" "$@"' in hook, "adopted hook 必须不依赖 executable 位执行"
 
 
 # ── dfs-bootstrap 卫生门禁的 CI 接线守卫（2026-11-17 按作用域 ratchet）────────────

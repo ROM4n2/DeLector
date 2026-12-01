@@ -490,7 +490,7 @@ def test_keystore_protected_by_gitignore_and_hook():
     ignore = open(os.path.join(root, ".gitignore"), encoding="utf-8").read()
     for pat in ("*.jks", "*.keystore", "*.p12", "signing.properties"):
         assert pat in ignore, f".gitignore 缺 {pat}"
-    hook = open(os.path.join(root, ".githooks", "pre-commit"), encoding="utf-8").read()
+    hook = open(os.path.join(root, ".githooks", "pre-commit.adopted"), encoding="utf-8").read()
     assert "*.jks" in hook, "pre-commit 的文件名黑名单不覆盖 keystore"
     assert "feedfeed" in hook, "还需按文件头认 keystore：改后缀就能绕开文件名黑名单"
     # Task3: 编码后的 PKCS12（Base64 存成普通文本）也不能靠改后缀绕开
@@ -608,6 +608,8 @@ def _run_hook_with_files(tmp_path, files):
     root = ROOT
     hook_src = os.path.join(root, ".githooks", "pre-commit")
     hook_content = open(hook_src, encoding="utf-8").read()
+    adopted_src = os.path.join(root, ".githooks", "pre-commit.adopted")
+    adopted_content = open(adopted_src, encoding="utf-8").read()
 
     repo = pathlib.Path(tempfile.mkdtemp(dir=str(tmp_path)))
     subprocess.run(["git", "init"], cwd=str(repo), capture_output=True, check=True)
@@ -617,6 +619,8 @@ def _run_hook_with_files(tmp_path, files):
     # 用 LF 写入，避免 Windows 写入 CRLF 导致 bash 在 Windows cwd 下报 $'\r' 错误
     with open(repo / ".githooks" / "pre-commit", "wb") as f:
         f.write(hook_content.encode("utf-8"))
+    with open(repo / ".githooks" / "pre-commit.adopted", "wb") as f:
+        f.write(adopted_content.encode("utf-8"))
     (repo / "README.md").write_text("init", encoding="utf-8")
     subprocess.run(["git", "add", "README.md"], cwd=str(repo), capture_output=True, check=True)
     subprocess.run(["git", "commit", "-m", "init"], cwd=str(repo), capture_output=True, check=True)

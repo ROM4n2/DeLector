@@ -6,8 +6,8 @@ set -u
 # Chain adopted project hook if present
 SELF_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd -P)"
 ADOPTED="$SELF_DIR/$(basename "$0").adopted"
-if [ -f "$ADOPTED" ] && [ -x "$ADOPTED" ]; then
-    if ! "$ADOPTED" "$@"; then
+if [ -f "$ADOPTED" ]; then
+    if ! bash "$ADOPTED" "$@"; then
         printf '[CHAIN] adopted hook failed: %s\n' "$ADOPTED" >&2
         exit 1
     fi
@@ -162,7 +162,8 @@ launch() {
 [ -f "scripts/check_repo_hygiene.py" ] && \
     launch hygiene "$PY_BIN" -B scripts/check_repo_hygiene.py --staged
 
-if [ -f "scripts/check_repo_structure.py" ] && \
+if [ "${DFS_STRUCTURE_LOCAL:-0}" = "1" ] && \
+   [ -f "scripts/check_repo_structure.py" ] && \
    [ -n "$(git diff --cached --name-only --diff-filter=ACMR -- '*.py')" ]; then
     launch structure "$PY_BIN" -B scripts/check_repo_structure.py
 fi
