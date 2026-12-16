@@ -162,7 +162,8 @@ export function renderReaderHeatbar(stats) {
   const rec = safeCefr(stats.recommended_level);
   const badge = document.getElementById("reader-meta-badge");
   if (badge) {
-    badge.textContent = `${rec} 建议`;
+    badge.textContent = `词汇估级 ${rec}`;
+    badge.hidden = false;
     badge.className = `mini-level-badge mini-level-${rec.startsWith("B2") ? "B2" : rec}`;
   }
 }
@@ -269,16 +270,16 @@ function renderArticleState(snapshot) {
       </div>`;
         }
         return `
-      <div class="article-row" onclick="openReader(${Number(a.id)})">
-        <div>
-          <div class="article-row-title">${esc(a.title)}</div>
-          <div class="article-row-meta">${esc(a.created_at)} · ${a.char_count} 字符</div>
-          ${renderMiniBar(a.stats)}
-        </div>
-        <div style="display:flex;align-items:center;gap:0.5rem;flex-shrink:0;">
-          <button class="article-row-del" onclick="event.stopPropagation(); deleteArticle(${Number(a.id)}, ${jsAttr(a.title)})" title="删除文章" aria-label="删除文章"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#ui-ico-trash-2"></use></svg></button>
-          <span class="article-row-arrow">→</span>
-        </div>
+      <div class="article-row">
+        <button type="button" class="article-open" onclick="openReader(${Number(a.id)})">
+          <span class="article-open-copy">
+            <span class="article-row-title">${esc(a.title)}</span>
+            <span class="article-row-meta">${esc(a.created_at)} · ${Number(a.char_count) || 0} 字符</span>
+            ${renderMiniBar(a.stats)}
+          </span>
+          <span class="article-row-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="article-row-del" onclick="deleteArticle(${Number(a.id)}, ${jsAttr(a.title)})" title="删除文章" aria-label="删除文章"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#ui-ico-trash-2"></use></svg></button>
       </div>`;
       })
       .join("");
@@ -383,6 +384,8 @@ function _readerStateHtml(kind, title, hint, opts) {
 }
 
 function _renderReaderLoading(hint) {
+  const badge = document.getElementById("reader-meta-badge");
+  if (badge) badge.hidden = true;
   const content = document.getElementById("reader-content");
   if (!content) return;
   content.innerHTML = _readerStateHtml("loading", "正在加载文章…", hint || READER_LOADING_HINT);
@@ -732,7 +735,7 @@ export function inspect(tokenId, sentId) {
   document.getElementById("d-def-status").textContent = "词库查询中…";
   document.getElementById("d-sent").textContent = sent.text;
   const saveBtn = document.getElementById("save-vocab-btn");
-  saveBtn.textContent = "+ 加入 Anki 词汇卡";
+  saveBtn.textContent = "＋ 加入复习卡";
   saveBtn.classList.remove("is-saved");
   document.getElementById("grammar-result").classList.add("hidden");
 
@@ -1149,7 +1152,7 @@ export async function saveVocab() {
   if (!state.selectedToken || !state.currentArticle) return;
   const savedToken = state.selectedToken;
   const btn = document.getElementById("save-vocab-btn");
-  const originalText = btn ? btn.textContent : "+ 加入 Anki 词汇卡";
+  const originalText = btn ? btn.textContent : "＋ 加入复习卡";
   if (btn) {
     btn.disabled = true;
     btn.textContent = "保存中…";

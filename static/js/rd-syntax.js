@@ -25,7 +25,7 @@ export function renderMiniBar(stats) {
   const segs = ["A1", "A2", "B1", "B2", "C1"]
     .map((lvl) =>
       p[lvl] > 0
-        ? `<div class="mini-seg ${lvl}" style="width:${p[lvl]}%" title="${lvl}: ${p[lvl]}%"></div>`
+        ? `<span class="mini-seg ${lvl}" style="width:${p[lvl]}%" title="${lvl}: ${p[lvl]}%"></span>`
         : "",
     )
     .join("");
@@ -34,11 +34,11 @@ export function renderMiniBar(stats) {
   const recClass = rec.startsWith("B2") ? "mini-level-B2" : `mini-level-${rec}`;
 
   return `
-    <div class="mini-bar-wrap">
-      <span class="mini-level-badge ${recClass}">${rec} 推荐</span>
-      <div class="mini-cefr-bar">${segs}</div>
+    <span class="mini-bar-wrap">
+      <span class="mini-level-badge ${recClass}">词汇估级 ${rec}</span>
+      <span class="mini-cefr-bar" aria-hidden="true">${segs}</span>
       <span style="font-size:0.6875rem;color:var(--pencil);font-family:var(--mono);">约 ${Number(stats.est_reading_minutes) || 1} 分钟</span>
-    </div>
+    </span>
   `;
 }
 

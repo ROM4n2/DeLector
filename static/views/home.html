@@ -1,36 +1,52 @@
     <!-- ── View 1: Home Library ───────────────────────────────── -->
     <main id="view-home" class="view active">
-      <div class="home-hero">
-        <div class="hero-eyebrow">
-          <span class="dot"></span>
-          <span>CEFR IMMERSIVE WORKSPACE · 歌德备考</span>
-        </div>
-        <h1>把德语长句<span class="accent-word">拆开</span>看</h1>
-        <p>
-          不是又一个带 CEFR 色标的阅读器。不用导入长文，下面这句现在就能拆出
-          <strong>VF/LK/MF/RK/NF 五场域</strong>、主从句树和名词格位。
+      <header class="home-hero">
+        <p class="home-kicker" lang="de">DeLector · Lesepult</p>
+        <h1>慢读一页<span class="accent-word">德语</span><span aria-hidden="true">。</span></h1>
+        <p class="home-deck">
+          点词查义，切到「句法」拆长句，把生词加入复习。
         </p>
         <div class="home-cta">
-          <button class="btn btn-accent" onclick="openSatzLab()">
-            先拆一句试试 →
-          </button>
-          <button class="btn btn-ghost" onclick="openModal()">
-            + 导入德语文章
-          </button>
+          <a class="btn btn-accent" href="#home-library-title"
+             onclick="event.preventDefault(); document.getElementById('home-library-title').focus()">
+            开始精读 <span aria-hidden="true">↓</span>
+          </a>
+          <button type="button" class="btn btn-ghost" onclick="openModal()">导入文章</button>
         </div>
+      </header>
+
+      <div class="home-reading-grid">
+        <section class="home-library" aria-labelledby="home-library-title">
+          <div class="home-section-head">
+            <h2 id="home-library-title" tabindex="-1">阅读目录</h2>
+            <span lang="de">Leseliste</span>
+          </div>
+          <div id="article-list"></div>
+        </section>
+        <aside class="home-margin" aria-labelledby="home-margin-title">
+          <p class="home-kicker" lang="de">Am Rand</p>
+          <h2 id="home-margin-title">长句，<br>也能一层层读懂。</h2>
+          <p>不想先选文章？拿现成的例句认识前场、句框和主从句。</p>
+          <button type="button" class="home-text-link" onclick="openSatzLab()">
+            先拆一个示例句 <span aria-hidden="true">↘</span>
+          </button>
+          <button type="button" class="home-text-link" onclick="show('encounter')">
+            去遇见区找短文 <span aria-hidden="true">→</span>
+          </button>
+        </aside>
       </div>
 
       <!-- Satz-Labor: first-screen live syntax demo -->
       <section id="satz-lab" class="satz-lab" aria-labelledby="satz-lab-title">
         <div class="satz-lab-head">
           <div>
-            <div class="satz-lab-eyebrow">SATZ-LABOR · 不用导入长文</div>
-            <h2 id="satz-lab-title">一句话，拆开看</h2>
+            <div class="satz-lab-eyebrow">SATZ-LABOR · 句法练习</div>
+            <h2 id="satz-lab-title">把长句拆开看</h2>
             <p class="satz-lab-sub">
               五场域拓扑、主从句树、名词格位——点一句示例，本地引擎当场拆给你看。
             </p>
           </div>
-          <span class="satz-lab-badge">LIVE · 本地 spaCy</span>
+          <span class="satz-lab-badge">本地解析</span>
         </div>
         <div
           id="satz-lab-samples"
@@ -53,14 +69,4 @@
         <span class="hl-pill hl-C1">C1 精通论述</span>
       </div>
 
-      <div class="section-label">
-        <span class="section-title">文稿库 · LIBRARY</span>
-      </div>
-      <div id="article-list"></div>
-
-      <div class="encounter-entry-card" onclick="show('encounter')" role="button" tabindex="0">
-        <span class="encounter-entry-emoji"></span>
-        <span class="encounter-entry-title">遇见区 i+1 短文</span>
-        <span class="encounter-entry-sub">手选分级德语短篇 · Begegnungszone</span>
-      </div>
     </main>
