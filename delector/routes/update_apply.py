@@ -85,7 +85,9 @@ def _registry_key_exists(key: str) -> bool:
 
 def _fetch_checksum(url: str) -> str:
     """取 ``.sha256`` 资产正文（小文件）；失败向上抛，由会话归为失败态。"""
-    resp = httpx.get(url, timeout=10.0, headers={"User-Agent": "DeLector-Update"})
+    # GitHub release assets (including checksums) redirect to an object store.
+    # Use the same redirect behavior as the binary download; still require final success.
+    resp = httpx.get(url, timeout=10.0, follow_redirects=True, headers={"User-Agent": "DeLector-Update"})
     resp.raise_for_status()
     return resp.text
 
