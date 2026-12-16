@@ -211,7 +211,7 @@ DeLector/
 - **Android 装不回旧版**：`versionCode` 只升不降，装错版本只能卸载重装（会清应用私有数据，请先导出备份）。
 - **Android 主路径已统一到 spaCy**：按 [ADR-0028](docs/adr/2026-11-06-adr-0028-android-main-path-spacy-lazy-load.md) 删除平台硬编码的纯 Python 降级；模型缺失/加载失败时句法专线硬失败，不返回近似结果。
 - **存量文章按需惰性重算（3.6.0 起）**：升级前落库的旧结果会在**首次打开该篇时**按需重算并回写；启动路径不扫全表、不批量重算。重算在单篇 GET 内**同步**执行，10 万字符上限级文章约 4–5s，期间只有该篇请求等待。重算失败会保留旧结果并返回 200（日志 warning，响应带 `processed_upgrade_failed: true`），`raw_text` / 生词卡 / 批注从不被改动。旧结果快照在 `processed_json_backup`，可用 `python tools/recompute_processed.py --restore` 逐字回退。
-- **应用内更新未做端到端验证**：v5.24.2 接入的四条路径（Windows 安装版 / 便携版、Android、Linux）只有构建期闸与单测 / 探针覆盖；「检测 → 下载 → 校验 `.sha256` → 安装 → 重启生效」的完整链路**尚未在真机或真实旧版上跑通**，Android 侧尤其未验证。升级失败时请回退到 Releases 页手动下载。macOS 不参与应用内更新。
+- **应用内更新未做端到端验证**：v5.24.2 接入的四条路径（Windows 安装版 / 便携版、Android、Linux）只有构建期闸与单测 / 探针覆盖；「检测 → 下载 → 校验 `.sha256` → 安装 → 重启生效」的完整链路**尚未在真机或真实旧版上跑通**，Android 侧尤其未验证。升级失败时请回退到 Releases 页手动下载。macOS 不参与应用内更新。Windows 实机验收步骤见[升级冒烟清单](docs/agents/windows-upgrade-smoke.md)。
 - **生词卡重复卡只做部分修复**：写入侧已改为幂等 upsert（同词重复提交不再新增），但未建 UNIQUE 索引、存量重复未合并；读侧按「共 N 张」去重显示。存量合并要等真实重复统计后再定策略。
 - **Android 真机、低端机与 iOS 均未覆盖**：本版仅完成 x86_64 模拟器（API 37）覆盖安装与 `versionCode` 检查，未启动点检；arm64 真机未安装点检，低端机内存峰值与 OOM 未测量，iOS Safari 键盘态未验证。真机与低端机不是发版前置，但不得把模拟器结果当作真机结论。
 

@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -86,6 +87,37 @@ def _reset_session() -> Any:
     yield
     update_apply._SESSION = saved
 
+
+@pytest.mark.parametrize("asset_status", [200, 404])
+def test_checksum_follows_release_asset_redirect(
+    monkeypatch: pytest.MonkeyPatch, asset_status: int
+) -> None:
+    """GitHub asset browsers receive a redirect to the object store, even for .sha256."""
+    checksum_url = "https://github.com/ROM4n2/DeLector/releases/download/v5.24.2/portable.zip.sha256"
+    object_store_url = "https://release-assets.githubusercontent.com/portable.zip.sha256"
+    checksum = "a" * 64 + "  portable.zip\n"
+    seen: list[str] = []
+
+    def redirect(request: httpx.Request) -> httpx.Response:
+        seen.append(str(request.url))
+        if request.url == httpx.URL(checksum_url):
+            return httpx.Response(302, headers={"Location": object_store_url})
+        assert request.url == httpx.URL(object_store_url)
+        return httpx.Response(asset_status, text=checksum if asset_status == 200 else "Not found")
+
+    def get(url: str, **kwargs: Any) -> httpx.Response:
+        # Keep real httpx redirect behavior, substituting only the network.
+        with httpx.Client(transport=httpx.MockTransport(redirect), **kwargs) as client:
+            return client.get(url)
+
+    monkeypatch.setattr(update_apply.httpx, "get", get)
+    if asset_status == 200:
+        assert update_apply._fetch_checksum(checksum_url) == checksum
+    else:
+        with pytest.raises(httpx.HTTPStatusError) as exc:
+            update_apply._fetch_checksum(checksum_url)
+        assert exc.value.response.status_code == asset_status
+    assert seen == [checksum_url, object_store_url]
 
 def test_download_rejects_non_loopback(tmp_path: Path) -> None:
     remote = _client(tmp_path, host="192.168.1.20")
