@@ -546,7 +546,13 @@ async function _openReaderBody(id, token) {
   const staleTip = a.processed_stale
     ? `<div class="reader-state-tip" role="status">${esc(READER_STALE_HINT)}</div>`
     : "";
-  content.innerHTML = staleTip + paraElements.join("");
+  const failedTip = a.processed_upgrade_failed === true
+    ? `<div class="reader-state-tip" lang="zh-CN">
+        <span role="status">重算失败，当前显示旧解析；原文没有改动。</span>
+        <button type="button" class="reader-state-retry" onclick="openReader(${Number(id)})">重试解析</button>
+      </div>`
+    : "";
+  content.innerHTML = (failedTip || staleTip) + paraElements.join("");
 
   ShadowPlayer.reset();
   applyTypography();
