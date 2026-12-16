@@ -27,6 +27,7 @@ from .syntax_fields import (
     detect_clause_type,
     filter_non_punct_tokens,
     find_main_finite_verb,
+    starts_extraposed_infinitive,
 )
 
 # 语言学常量表已搬到 ``syntax_tables.py``（P1-0 纯搬移），显式导入保持原有公开名字。
@@ -287,7 +288,8 @@ def analyze_sentence_topology(
                 vf_tokens = []
 
         # Identify boundary of any following extraposed subordinate clause
-        extraposed_start_id = len(tokens)
+        # spaCy Token.i is document-relative, including for a later sentence.
+        extraposed_start_id = tokens[-1].i + 1
         for idx, t in enumerate(tokens):
             if fin_verb and t.i <= fin_verb.i:
                 continue
@@ -308,7 +310,7 @@ def analyze_sentence_topology(
                     if tok2.tag_ in ("PRELS", "PRELAT") or tok2.text.lower() in RELATIVE_PRONOUNS:
                         is_extraposed = True
 
-                if is_extraposed:
+                if is_extraposed or starts_extraposed_infinitive(tokens[idx + 1 :]):
                     extraposed_start_id = t.i
                     break
 

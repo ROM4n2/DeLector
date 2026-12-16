@@ -75,6 +75,24 @@ def find_main_finite_verb(tokens: List[Token]) -> Tuple[bool, Optional[Token]]:
     return has_main_finite_verb, main_fin_candidate
 
 
+def starts_extraposed_infinitive(tokens_after_comma: List[Token]) -> bool:
+    """Recognize a comma-delimited zu-infinitive even if nouns precede the verb."""
+    if not tokens_after_comma:
+        return False
+    first_id = tokens_after_comma[0].i
+    last_id = tokens_after_comma[-1].i
+    for token in tokens_after_comma:
+        if token.tag_ != "VVIZU" and not (
+            token.tag_ in ("VVINF", "VAINF", "VMINF")
+            and any(child.tag_ == "PTKZU" or child.dep_ == "pm" for child in token.children)
+        ):
+            continue
+        subtree = [child.i for child in token.subtree if not child.is_punct]
+        if subtree and min(subtree) == first_id and max(subtree) <= last_id:
+            return True
+    return False
+
+
 def detect_clause_type(
     tokens: List[Token], non_punct_tokens: List[Token], clause_type: str, has_main_finite_verb: bool
 ) -> Tuple[bool, bool, List[Token]]:
