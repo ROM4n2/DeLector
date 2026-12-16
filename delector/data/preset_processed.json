@@ -2441,8 +2441,8 @@
                 "clause_type": "hauptsatz",
                 "field_texts": {
                   "linke_klammer": "spielt",
-                  "mittelfeld": "",
-                  "nachfeld": "ebenfalls eine wichtige Rolle.",
+                  "mittelfeld": "ebenfalls eine wichtige Rolle.",
+                  "nachfeld": "",
                   "rechte_klammer": "",
                   "vorfeld": "Eine bewusste Ernährung mit regionalen Lebensmitteln"
                 },
@@ -2467,8 +2467,7 @@
                     "verb_form": "Fin"
                   }
                 ],
-                "mittelfeld": [],
-                "nachfeld": [
+                "mittelfeld": [
                   {
                     "case": "",
                     "dep": "mo",
@@ -2565,6 +2564,7 @@
                     "verb_form": ""
                   }
                 ],
+                "nachfeld": [],
                 "rechte_klammer": [],
                 "sentence_type": "V2",
                 "vorfeld": [
@@ -2827,8 +2827,8 @@
               "clause_type": "auto",
               "field_texts": {
                 "linke_klammer": "spielt",
-                "mittelfeld": "",
-                "nachfeld": "ebenfalls eine wichtige Rolle.",
+                "mittelfeld": "ebenfalls eine wichtige Rolle.",
+                "nachfeld": "",
                 "rechte_klammer": "",
                 "vorfeld": "Eine bewusste Ernährung mit regionalen Lebensmitteln"
               },
@@ -2853,8 +2853,7 @@
                   "verb_form": "Fin"
                 }
               ],
-              "mittelfeld": [],
-              "nachfeld": [
+              "mittelfeld": [
                 {
                   "case": "",
                   "dep": "mo",
@@ -2951,6 +2950,7 @@
                   "verb_form": ""
                 }
               ],
+              "nachfeld": [],
               "rechte_klammer": [],
               "sentence_type": "V2",
               "vorfeld": [
@@ -3091,10 +3091,10 @@
           "recommended_level": "B1",
           "word_count": 47
         },
-        "version": "3.6.0"
+        "version": "3.6.1"
       },
       "text_hash": "09e3c46f38fa55f4827071d62068144ddfa20a9ccecbc18bfd006a514306f006",
-      "version": "3.6.0"
+      "version": "3.6.1"
     },
     "22c8589af67c609dff52819ca08ad7d97fa5c6c29c04f45125e32825733d3cbb": {
       "processed": {
@@ -3915,13 +3915,13 @@
                 19
               ],
               "topology": {
-                "bracket_structure": "Einfache Verbklammer",
+                "bracket_structure": "Zweiteilige Verbklammer",
                 "clause_type": "hauptsatz",
                 "field_texts": {
                   "linke_klammer": "habe",
-                  "mittelfeld": "",
-                  "nachfeld": "ein kleines Zimmer im Stadtzentrum reserviert.",
-                  "rechte_klammer": "",
+                  "mittelfeld": "ein kleines Zimmer im Stadtzentrum",
+                  "nachfeld": ".",
+                  "rechte_klammer": "reserviert",
                   "vorfeld": "Ich"
                 },
                 "linke_klammer": [
@@ -3945,8 +3945,7 @@
                     "verb_form": "Fin"
                   }
                 ],
-                "mittelfeld": [],
-                "nachfeld": [
+                "mittelfeld": [
                   {
                     "case": "Acc",
                     "dep": "nk",
@@ -4041,26 +4040,9 @@
                     "tense": "",
                     "text": "Stadtzentrum",
                     "verb_form": ""
-                  },
-                  {
-                    "case": "",
-                    "dep": "oc",
-                    "gender": "",
-                    "head_id": 12,
-                    "head_text": "habe",
-                    "id": 18,
-                    "is_punct": false,
-                    "is_space": false,
-                    "lemma": "reservieren",
-                    "mood": "Ind",
-                    "number": "Sing",
-                    "person": "3",
-                    "pos": "VERB",
-                    "tag": "VVFIN",
-                    "tense": "Pres",
-                    "text": "reserviert",
-                    "verb_form": "Fin"
-                  },
+                  }
+                ],
+                "nachfeld": [
                   {
                     "case": "",
                     "dep": "punct",
@@ -4081,7 +4063,27 @@
                     "verb_form": ""
                   }
                 ],
-                "rechte_klammer": [],
+                "rechte_klammer": [
+                  {
+                    "case": "",
+                    "dep": "oc",
+                    "gender": "",
+                    "head_id": 12,
+                    "head_text": "habe",
+                    "id": 18,
+                    "is_punct": false,
+                    "is_space": false,
+                    "lemma": "reservieren",
+                    "mood": "Ind",
+                    "number": "Sing",
+                    "person": "3",
+                    "pos": "VERB",
+                    "tag": "VVFIN",
+                    "tense": "Pres",
+                    "text": "reserviert",
+                    "verb_form": "Fin"
+                  }
+                ],
                 "sentence_type": "V2",
                 "vorfeld": [
                   {
@@ -4211,13 +4213,13 @@
               }
             ],
             "topology": {
-              "bracket_structure": "Einfache Verbklammer",
+              "bracket_structure": "Zweiteilige Verbklammer",
               "clause_type": "auto",
               "field_texts": {
                 "linke_klammer": "habe",
-                "mittelfeld": "",
-                "nachfeld": "ein kleines Zimmer im Stadtzentrum reserviert.",
-                "rechte_klammer": "",
+                "mittelfeld": "ein kleines Zimmer im Stadtzentrum",
+                "nachfeld": ".",
+                "rechte_klammer": "reserviert",
                 "vorfeld": "Ich"
               },
               "linke_klammer": [
@@ -4241,8 +4243,7 @@
                   "verb_form": "Fin"
                 }
               ],
-              "mittelfeld": [],
-              "nachfeld": [
+              "mittelfeld": [
                 {
                   "case": "Acc",
                   "dep": "nk",
@@ -4337,26 +4338,9 @@
                   "tense": "",
                   "text": "Stadtzentrum",
                   "verb_form": ""
-                },
-                {
-                  "case": "",
-                  "dep": "oc",
-                  "gender": "",
-                  "head_id": 12,
-                  "head_text": "habe",
-                  "id": 18,
-                  "is_punct": false,
-                  "is_space": false,
-                  "lemma": "reservieren",
-                  "mood": "Ind",
-                  "number": "Sing",
-                  "person": "3",
-                  "pos": "VERB",
-                  "tag": "VVFIN",
-                  "tense": "Pres",
-                  "text": "reserviert",
-                  "verb_form": "Fin"
-                },
+                }
+              ],
+              "nachfeld": [
                 {
                   "case": "",
                   "dep": "punct",
@@ -4377,7 +4361,27 @@
                   "verb_form": ""
                 }
               ],
-              "rechte_klammer": [],
+              "rechte_klammer": [
+                {
+                  "case": "",
+                  "dep": "oc",
+                  "gender": "",
+                  "head_id": 12,
+                  "head_text": "habe",
+                  "id": 18,
+                  "is_punct": false,
+                  "is_space": false,
+                  "lemma": "reservieren",
+                  "mood": "Ind",
+                  "number": "Sing",
+                  "person": "3",
+                  "pos": "VERB",
+                  "tag": "VVFIN",
+                  "tense": "Pres",
+                  "text": "reserviert",
+                  "verb_form": "Fin"
+                }
+              ],
               "sentence_type": "V2",
               "vorfeld": [
                 {
@@ -4438,13 +4442,13 @@
                     35
                   ],
                   "topology": {
-                    "bracket_structure": "Einfache Verbklammer",
+                    "bracket_structure": "Modalverb-Klammer",
                     "clause_type": "hauptsatz",
                     "field_texts": {
                       "linke_klammer": "habe",
-                      "mittelfeld": "",
-                      "nachfeld": "ich den ganzen Nachmittag im Englischen Garten verbracht",
-                      "rechte_klammer": "",
+                      "mittelfeld": "ich den ganzen Nachmittag im Englischen Garten",
+                      "nachfeld": "",
+                      "rechte_klammer": "verbracht",
                       "vorfeld": ", deshalb"
                     },
                     "linke_klammer": [
@@ -4468,8 +4472,7 @@
                         "verb_form": "Fin"
                       }
                     ],
-                    "mittelfeld": [],
-                    "nachfeld": [
+                    "mittelfeld": [
                       {
                         "case": "Nom",
                         "dep": "sb",
@@ -4602,7 +4605,10 @@
                         "tense": "",
                         "text": "Garten",
                         "verb_form": ""
-                      },
+                      }
+                    ],
+                    "nachfeld": [],
+                    "rechte_klammer": [
                       {
                         "case": "",
                         "dep": "oc",
@@ -4623,7 +4629,6 @@
                         "verb_form": "Part"
                       }
                     ],
-                    "rechte_klammer": [],
                     "sentence_type": "V2",
                     "vorfeld": [
                       {
@@ -4704,13 +4709,13 @@
                 36
               ],
               "topology": {
-                "bracket_structure": "Einfache Verbklammer",
+                "bracket_structure": "Passiv-Klammer (Zustandspassiv / Perfekt)",
                 "clause_type": "hauptsatz",
                 "field_texts": {
                   "linke_klammer": "war",
-                  "mittelfeld": "",
-                  "nachfeld": "sehr schön, deshalb habe ich den ganzen Nachmittag im Englischen Garten verbracht.",
-                  "rechte_klammer": "",
+                  "mittelfeld": "sehr schön, deshalb",
+                  "nachfeld": ".",
+                  "rechte_klammer": "habe verbracht",
                   "vorfeld": "Das Wetter"
                 },
                 "linke_klammer": [
@@ -4734,8 +4739,7 @@
                     "verb_form": "Fin"
                   }
                 ],
-                "mittelfeld": [],
-                "nachfeld": [
+                "mittelfeld": [
                   {
                     "case": "",
                     "dep": "mo",
@@ -4811,178 +4815,9 @@
                     "tense": "",
                     "text": "deshalb",
                     "verb_form": ""
-                  },
-                  {
-                    "case": "",
-                    "dep": "cj",
-                    "gender": "",
-                    "head_id": 22,
-                    "head_text": "war",
-                    "id": 27,
-                    "is_punct": false,
-                    "is_space": false,
-                    "lemma": "haben",
-                    "mood": "Ind",
-                    "number": "Sing",
-                    "person": "1",
-                    "pos": "AUX",
-                    "tag": "VAFIN",
-                    "tense": "Pres",
-                    "text": "habe",
-                    "verb_form": "Fin"
-                  },
-                  {
-                    "case": "Nom",
-                    "dep": "sb",
-                    "gender": "",
-                    "head_id": 27,
-                    "head_text": "habe",
-                    "id": 28,
-                    "is_punct": false,
-                    "is_space": false,
-                    "lemma": "ich",
-                    "mood": "",
-                    "number": "Sing",
-                    "person": "1",
-                    "pos": "PRON",
-                    "tag": "PPER",
-                    "tense": "",
-                    "text": "ich",
-                    "verb_form": ""
-                  },
-                  {
-                    "case": "Acc",
-                    "dep": "nk",
-                    "gender": "Masc",
-                    "head_id": 31,
-                    "head_text": "Nachmittag",
-                    "id": 29,
-                    "is_punct": false,
-                    "is_space": false,
-                    "lemma": "der",
-                    "mood": "",
-                    "number": "Sing",
-                    "person": "",
-                    "pos": "DET",
-                    "tag": "ART",
-                    "tense": "",
-                    "text": "den",
-                    "verb_form": ""
-                  },
-                  {
-                    "case": "Acc",
-                    "dep": "nk",
-                    "gender": "Masc",
-                    "head_id": 31,
-                    "head_text": "Nachmittag",
-                    "id": 30,
-                    "is_punct": false,
-                    "is_space": false,
-                    "lemma": "ganz",
-                    "mood": "",
-                    "number": "Sing",
-                    "person": "",
-                    "pos": "ADJ",
-                    "tag": "ADJA",
-                    "tense": "",
-                    "text": "ganzen",
-                    "verb_form": ""
-                  },
-                  {
-                    "case": "Acc",
-                    "dep": "oa",
-                    "gender": "Masc",
-                    "head_id": 35,
-                    "head_text": "verbracht",
-                    "id": 31,
-                    "is_punct": false,
-                    "is_space": false,
-                    "lemma": "Nachmittag",
-                    "mood": "",
-                    "number": "Sing",
-                    "person": "",
-                    "pos": "NOUN",
-                    "tag": "NN",
-                    "tense": "",
-                    "text": "Nachmittag",
-                    "verb_form": ""
-                  },
-                  {
-                    "case": "Dat",
-                    "dep": "mo",
-                    "gender": "Neut",
-                    "head_id": 35,
-                    "head_text": "verbracht",
-                    "id": 32,
-                    "is_punct": false,
-                    "is_space": false,
-                    "lemma": "in",
-                    "mood": "",
-                    "number": "Sing",
-                    "person": "",
-                    "pos": "ADP",
-                    "tag": "APPRART",
-                    "tense": "",
-                    "text": "im",
-                    "verb_form": ""
-                  },
-                  {
-                    "case": "Dat",
-                    "dep": "nk",
-                    "gender": "Masc",
-                    "head_id": 34,
-                    "head_text": "Garten",
-                    "id": 33,
-                    "is_punct": false,
-                    "is_space": false,
-                    "lemma": "englisch",
-                    "mood": "",
-                    "number": "Sing",
-                    "person": "",
-                    "pos": "ADJ",
-                    "tag": "ADJA",
-                    "tense": "",
-                    "text": "Englischen",
-                    "verb_form": ""
-                  },
-                  {
-                    "case": "Dat",
-                    "dep": "nk",
-                    "gender": "Masc",
-                    "head_id": 32,
-                    "head_text": "im",
-                    "id": 34,
-                    "is_punct": false,
-                    "is_space": false,
-                    "lemma": "Garten",
-                    "mood": "",
-                    "number": "Sing",
-                    "person": "",
-                    "pos": "NOUN",
-                    "tag": "NN",
-                    "tense": "",
-                    "text": "Garten",
-                    "verb_form": ""
-                  },
-                  {
-                    "case": "",
-                    "dep": "oc",
-                    "gender": "",
-                    "head_id": 27,
-                    "head_text": "habe",
-                    "id": 35,
-                    "is_punct": false,
-                    "is_space": false,
-                    "lemma": "verbringen",
-                    "mood": "",
-                    "number": "",
-                    "person": "",
-                    "pos": "VERB",
-                    "tag": "VVPP",
-                    "tense": "",
-                    "text": "verbracht",
-                    "verb_form": "Part"
-                  },
+                  }
+                ],
+                "nachfeld": [
                   {
                     "case": "",
                     "dep": "punct",
@@ -5003,7 +4838,46 @@
                     "verb_form": ""
                   }
                 ],
-                "rechte_klammer": [],
+                "rechte_klammer": [
+                  {
+                    "case": "",
+                    "dep": "cj",
+                    "gender": "",
+                    "head_id": 22,
+                    "head_text": "war",
+                    "id": 27,
+                    "is_punct": false,
+                    "is_space": false,
+                    "lemma": "haben",
+                    "mood": "Ind",
+                    "number": "Sing",
+                    "person": "1",
+                    "pos": "AUX",
+                    "tag": "VAFIN",
+                    "tense": "Pres",
+                    "text": "habe",
+                    "verb_form": "Fin"
+                  },
+                  {
+                    "case": "",
+                    "dep": "oc",
+                    "gender": "",
+                    "head_id": 27,
+                    "head_text": "habe",
+                    "id": 35,
+                    "is_punct": false,
+                    "is_space": false,
+                    "lemma": "verbringen",
+                    "mood": "",
+                    "number": "",
+                    "person": "",
+                    "pos": "VERB",
+                    "tag": "VVPP",
+                    "tense": "",
+                    "text": "verbracht",
+                    "verb_form": "Part"
+                  }
+                ],
                 "sentence_type": "V2",
                 "vorfeld": [
                   {
@@ -5240,13 +5114,13 @@
               }
             ],
             "topology": {
-              "bracket_structure": "Einfache Verbklammer",
+              "bracket_structure": "Passiv-Klammer (Zustandspassiv / Perfekt)",
               "clause_type": "auto",
               "field_texts": {
                 "linke_klammer": "war",
-                "mittelfeld": "",
-                "nachfeld": "sehr schön, deshalb habe ich den ganzen Nachmittag im Englischen Garten verbracht.",
-                "rechte_klammer": "",
+                "mittelfeld": "sehr schön, deshalb",
+                "nachfeld": ".",
+                "rechte_klammer": "habe verbracht",
                 "vorfeld": "Das Wetter"
               },
               "linke_klammer": [
@@ -5270,8 +5144,7 @@
                   "verb_form": "Fin"
                 }
               ],
-              "mittelfeld": [],
-              "nachfeld": [
+              "mittelfeld": [
                 {
                   "case": "",
                   "dep": "mo",
@@ -5347,178 +5220,9 @@
                   "tense": "",
                   "text": "deshalb",
                   "verb_form": ""
-                },
-                {
-                  "case": "",
-                  "dep": "cj",
-                  "gender": "",
-                  "head_id": 22,
-                  "head_text": "war",
-                  "id": 27,
-                  "is_punct": false,
-                  "is_space": false,
-                  "lemma": "haben",
-                  "mood": "Ind",
-                  "number": "Sing",
-                  "person": "1",
-                  "pos": "AUX",
-                  "tag": "VAFIN",
-                  "tense": "Pres",
-                  "text": "habe",
-                  "verb_form": "Fin"
-                },
-                {
-                  "case": "Nom",
-                  "dep": "sb",
-                  "gender": "",
-                  "head_id": 27,
-                  "head_text": "habe",
-                  "id": 28,
-                  "is_punct": false,
-                  "is_space": false,
-                  "lemma": "ich",
-                  "mood": "",
-                  "number": "Sing",
-                  "person": "1",
-                  "pos": "PRON",
-                  "tag": "PPER",
-                  "tense": "",
-                  "text": "ich",
-                  "verb_form": ""
-                },
-                {
-                  "case": "Acc",
-                  "dep": "nk",
-                  "gender": "Masc",
-                  "head_id": 31,
-                  "head_text": "Nachmittag",
-                  "id": 29,
-                  "is_punct": false,
-                  "is_space": false,
-                  "lemma": "der",
-                  "mood": "",
-                  "number": "Sing",
-                  "person": "",
-                  "pos": "DET",
-                  "tag": "ART",
-                  "tense": "",
-                  "text": "den",
-                  "verb_form": ""
-                },
-                {
-                  "case": "Acc",
-                  "dep": "nk",
-                  "gender": "Masc",
-                  "head_id": 31,
-                  "head_text": "Nachmittag",
-                  "id": 30,
-                  "is_punct": false,
-                  "is_space": false,
-                  "lemma": "ganz",
-                  "mood": "",
-                  "number": "Sing",
-                  "person": "",
-                  "pos": "ADJ",
-                  "tag": "ADJA",
-                  "tense": "",
-                  "text": "ganzen",
-                  "verb_form": ""
-                },
-                {
-                  "case": "Acc",
-                  "dep": "oa",
-                  "gender": "Masc",
-                  "head_id": 35,
-                  "head_text": "verbracht",
-                  "id": 31,
-                  "is_punct": false,
-                  "is_space": false,
-                  "lemma": "Nachmittag",
-                  "mood": "",
-                  "number": "Sing",
-                  "person": "",
-                  "pos": "NOUN",
-                  "tag": "NN",
-                  "tense": "",
-                  "text": "Nachmittag",
-                  "verb_form": ""
-                },
-                {
-                  "case": "Dat",
-                  "dep": "mo",
-                  "gender": "Neut",
-                  "head_id": 35,
-                  "head_text": "verbracht",
-                  "id": 32,
-                  "is_punct": false,
-                  "is_space": false,
-                  "lemma": "in",
-                  "mood": "",
-                  "number": "Sing",
-                  "person": "",
-                  "pos": "ADP",
-                  "tag": "APPRART",
-                  "tense": "",
-                  "text": "im",
-                  "verb_form": ""
-                },
-                {
-                  "case": "Dat",
-                  "dep": "nk",
-                  "gender": "Masc",
-                  "head_id": 34,
-                  "head_text": "Garten",
-                  "id": 33,
-                  "is_punct": false,
-                  "is_space": false,
-                  "lemma": "englisch",
-                  "mood": "",
-                  "number": "Sing",
-                  "person": "",
-                  "pos": "ADJ",
-                  "tag": "ADJA",
-                  "tense": "",
-                  "text": "Englischen",
-                  "verb_form": ""
-                },
-                {
-                  "case": "Dat",
-                  "dep": "nk",
-                  "gender": "Masc",
-                  "head_id": 32,
-                  "head_text": "im",
-                  "id": 34,
-                  "is_punct": false,
-                  "is_space": false,
-                  "lemma": "Garten",
-                  "mood": "",
-                  "number": "Sing",
-                  "person": "",
-                  "pos": "NOUN",
-                  "tag": "NN",
-                  "tense": "",
-                  "text": "Garten",
-                  "verb_form": ""
-                },
-                {
-                  "case": "",
-                  "dep": "oc",
-                  "gender": "",
-                  "head_id": 27,
-                  "head_text": "habe",
-                  "id": 35,
-                  "is_punct": false,
-                  "is_space": false,
-                  "lemma": "verbringen",
-                  "mood": "",
-                  "number": "",
-                  "person": "",
-                  "pos": "VERB",
-                  "tag": "VVPP",
-                  "tense": "",
-                  "text": "verbracht",
-                  "verb_form": "Part"
-                },
+                }
+              ],
+              "nachfeld": [
                 {
                   "case": "",
                   "dep": "punct",
@@ -5539,7 +5243,46 @@
                   "verb_form": ""
                 }
               ],
-              "rechte_klammer": [],
+              "rechte_klammer": [
+                {
+                  "case": "",
+                  "dep": "cj",
+                  "gender": "",
+                  "head_id": 22,
+                  "head_text": "war",
+                  "id": 27,
+                  "is_punct": false,
+                  "is_space": false,
+                  "lemma": "haben",
+                  "mood": "Ind",
+                  "number": "Sing",
+                  "person": "1",
+                  "pos": "AUX",
+                  "tag": "VAFIN",
+                  "tense": "Pres",
+                  "text": "habe",
+                  "verb_form": "Fin"
+                },
+                {
+                  "case": "",
+                  "dep": "oc",
+                  "gender": "",
+                  "head_id": 27,
+                  "head_text": "habe",
+                  "id": 35,
+                  "is_punct": false,
+                  "is_space": false,
+                  "lemma": "verbringen",
+                  "mood": "",
+                  "number": "",
+                  "person": "",
+                  "pos": "VERB",
+                  "tag": "VVPP",
+                  "tense": "",
+                  "text": "verbracht",
+                  "verb_form": "Part"
+                }
+              ],
               "sentence_type": "V2",
               "vorfeld": [
                 {
@@ -5618,13 +5361,13 @@
                 49
               ],
               "topology": {
-                "bracket_structure": "Einfache Verbklammer",
+                "bracket_structure": "Modalverb-Klammer",
                 "clause_type": "hauptsatz",
                 "field_texts": {
                   "linke_klammer": "habe",
-                  "mittelfeld": "",
-                  "nachfeld": "ich typische bayerische Spezialitäten in einem traditionellen Restaurant probiert.",
-                  "rechte_klammer": "",
+                  "mittelfeld": "ich typische bayerische Spezialitäten in einem traditionellen Restaurant",
+                  "nachfeld": ".",
+                  "rechte_klammer": "probiert",
                   "vorfeld": "Am Abend"
                 },
                 "linke_klammer": [
@@ -5648,8 +5391,7 @@
                     "verb_form": "Fin"
                   }
                 ],
-                "mittelfeld": [],
-                "nachfeld": [
+                "mittelfeld": [
                   {
                     "case": "Nom",
                     "dep": "sb",
@@ -5801,26 +5543,9 @@
                     "tense": "",
                     "text": "Restaurant",
                     "verb_form": ""
-                  },
-                  {
-                    "case": "",
-                    "dep": "oc",
-                    "gender": "",
-                    "head_id": 39,
-                    "head_text": "habe",
-                    "id": 48,
-                    "is_punct": false,
-                    "is_space": false,
-                    "lemma": "probieren",
-                    "mood": "",
-                    "number": "",
-                    "person": "",
-                    "pos": "VERB",
-                    "tag": "VVPP",
-                    "tense": "",
-                    "text": "probiert",
-                    "verb_form": "Part"
-                  },
+                  }
+                ],
+                "nachfeld": [
                   {
                     "case": "",
                     "dep": "punct",
@@ -5841,7 +5566,27 @@
                     "verb_form": ""
                   }
                 ],
-                "rechte_klammer": [],
+                "rechte_klammer": [
+                  {
+                    "case": "",
+                    "dep": "oc",
+                    "gender": "",
+                    "head_id": 39,
+                    "head_text": "habe",
+                    "id": 48,
+                    "is_punct": false,
+                    "is_space": false,
+                    "lemma": "probieren",
+                    "mood": "",
+                    "number": "",
+                    "person": "",
+                    "pos": "VERB",
+                    "tag": "VVPP",
+                    "tense": "",
+                    "text": "probiert",
+                    "verb_form": "Part"
+                  }
+                ],
                 "sentence_type": "V2",
                 "vorfeld": [
                   {
@@ -6034,13 +5779,13 @@
               }
             ],
             "topology": {
-              "bracket_structure": "Einfache Verbklammer",
+              "bracket_structure": "Modalverb-Klammer",
               "clause_type": "auto",
               "field_texts": {
                 "linke_klammer": "habe",
-                "mittelfeld": "",
-                "nachfeld": "ich typische bayerische Spezialitäten in einem traditionellen Restaurant probiert.",
-                "rechte_klammer": "",
+                "mittelfeld": "ich typische bayerische Spezialitäten in einem traditionellen Restaurant",
+                "nachfeld": ".",
+                "rechte_klammer": "probiert",
                 "vorfeld": "Am Abend"
               },
               "linke_klammer": [
@@ -6064,8 +5809,7 @@
                   "verb_form": "Fin"
                 }
               ],
-              "mittelfeld": [],
-              "nachfeld": [
+              "mittelfeld": [
                 {
                   "case": "Nom",
                   "dep": "sb",
@@ -6217,26 +5961,9 @@
                   "tense": "",
                   "text": "Restaurant",
                   "verb_form": ""
-                },
-                {
-                  "case": "",
-                  "dep": "oc",
-                  "gender": "",
-                  "head_id": 39,
-                  "head_text": "habe",
-                  "id": 48,
-                  "is_punct": false,
-                  "is_space": false,
-                  "lemma": "probieren",
-                  "mood": "",
-                  "number": "",
-                  "person": "",
-                  "pos": "VERB",
-                  "tag": "VVPP",
-                  "tense": "",
-                  "text": "probiert",
-                  "verb_form": "Part"
-                },
+                }
+              ],
+              "nachfeld": [
                 {
                   "case": "",
                   "dep": "punct",
@@ -6257,7 +5984,27 @@
                   "verb_form": ""
                 }
               ],
-              "rechte_klammer": [],
+              "rechte_klammer": [
+                {
+                  "case": "",
+                  "dep": "oc",
+                  "gender": "",
+                  "head_id": 39,
+                  "head_text": "habe",
+                  "id": 48,
+                  "is_punct": false,
+                  "is_space": false,
+                  "lemma": "probieren",
+                  "mood": "",
+                  "number": "",
+                  "person": "",
+                  "pos": "VERB",
+                  "tag": "VVPP",
+                  "tense": "",
+                  "text": "probiert",
+                  "verb_form": "Part"
+                }
+              ],
               "sentence_type": "V2",
               "vorfeld": [
                 {
@@ -6321,10 +6068,10 @@
           "recommended_level": "A2",
           "word_count": 45
         },
-        "version": "3.6.0"
+        "version": "3.6.1"
       },
       "text_hash": "22c8589af67c609dff52819ca08ad7d97fa5c6c29c04f45125e32825733d3cbb",
-      "version": "3.6.0"
+      "version": "3.6.1"
     },
     "8480d20a499dfe2b6bfd56b65e3de12676ae56abc3e7dad3360cbd2bca8a6094": {
       "processed": {
@@ -6889,8 +6636,8 @@
                 "clause_type": "hauptsatz",
                 "field_texts": {
                   "linke_klammer": "stellen",
-                  "mittelfeld": "",
-                  "nachfeld": "ihren Mitarbeitern flexible Arbeitszeitmodelle zur Verfügung.",
+                  "mittelfeld": "ihren Mitarbeitern flexible Arbeitszeitmodelle zur Verfügung.",
+                  "nachfeld": "",
                   "rechte_klammer": "",
                   "vorfeld": "Immer mehr Unternehmen"
                 },
@@ -6915,8 +6662,7 @@
                     "verb_form": "Fin"
                   }
                 ],
-                "mittelfeld": [],
-                "nachfeld": [
+                "mittelfeld": [
                   {
                     "case": "Dat",
                     "dep": "nk",
@@ -7051,6 +6797,7 @@
                     "verb_form": ""
                   }
                 ],
+                "nachfeld": [],
                 "rechte_klammer": [],
                 "sentence_type": "V2",
                 "vorfeld": [
@@ -7245,8 +6992,8 @@
               "clause_type": "auto",
               "field_texts": {
                 "linke_klammer": "stellen",
-                "mittelfeld": "",
-                "nachfeld": "ihren Mitarbeitern flexible Arbeitszeitmodelle zur Verfügung.",
+                "mittelfeld": "ihren Mitarbeitern flexible Arbeitszeitmodelle zur Verfügung.",
+                "nachfeld": "",
                 "rechte_klammer": "",
                 "vorfeld": "Immer mehr Unternehmen"
               },
@@ -7271,8 +7018,7 @@
                   "verb_form": "Fin"
                 }
               ],
-              "mittelfeld": [],
-              "nachfeld": [
+              "mittelfeld": [
                 {
                   "case": "Dat",
                   "dep": "nk",
@@ -7407,6 +7153,7 @@
                   "verb_form": ""
                 }
               ],
+              "nachfeld": [],
               "rechte_klammer": [],
               "sentence_type": "V2",
               "vorfeld": [
@@ -8071,8 +7818,8 @@
                 "clause_type": "hauptsatz",
                 "field_texts": {
                   "linke_klammer": "stehen",
-                  "mittelfeld": "",
-                  "nachfeld": "viele Beschäftigte vor der Herausforderung, klare Grenzen zwischen Arbeit und Freizeit zu ziehen.",
+                  "mittelfeld": "viele Beschäftigte vor der Herausforderung",
+                  "nachfeld": ", klare Grenzen zwischen Arbeit und Freizeit zu ziehen.",
                   "rechte_klammer": "",
                   "vorfeld": "Obwohl das Arbeiten von zu Hause aus die Vereinbarkeit von Beruf und Familie erleichtert,"
                 },
@@ -8097,8 +7844,7 @@
                     "verb_form": "Fin"
                   }
                 ],
-                "mittelfeld": [],
-                "nachfeld": [
+                "mittelfeld": [
                   {
                     "case": "Nom",
                     "dep": "nk",
@@ -8193,7 +7939,9 @@
                     "tense": "",
                     "text": "Herausforderung",
                     "verb_form": ""
-                  },
+                  }
+                ],
+                "nachfeld": [
                   {
                     "case": "",
                     "dep": "punct",
@@ -9027,8 +8775,8 @@
               "clause_type": "auto",
               "field_texts": {
                 "linke_klammer": "stehen",
-                "mittelfeld": "",
-                "nachfeld": "viele Beschäftigte vor der Herausforderung, klare Grenzen zwischen Arbeit und Freizeit zu ziehen.",
+                "mittelfeld": "viele Beschäftigte vor der Herausforderung",
+                "nachfeld": ", klare Grenzen zwischen Arbeit und Freizeit zu ziehen.",
                 "rechte_klammer": "",
                 "vorfeld": "Obwohl das Arbeiten von zu Hause aus die Vereinbarkeit von Beruf und Familie erleichtert,"
               },
@@ -9053,8 +8801,7 @@
                   "verb_form": "Fin"
                 }
               ],
-              "mittelfeld": [],
-              "nachfeld": [
+              "mittelfeld": [
                 {
                   "case": "Nom",
                   "dep": "nk",
@@ -9149,7 +8896,9 @@
                   "tense": "",
                   "text": "Herausforderung",
                   "verb_form": ""
-                },
+                }
+              ],
+              "nachfeld": [
                 {
                   "case": "",
                   "dep": "punct",
@@ -9652,10 +9401,10 @@
           "recommended_level": "B1",
           "word_count": 46
         },
-        "version": "3.6.0"
+        "version": "3.6.1"
       },
       "text_hash": "8480d20a499dfe2b6bfd56b65e3de12676ae56abc3e7dad3360cbd2bca8a6094",
-      "version": "3.6.0"
+      "version": "3.6.1"
     },
     "e2010c870b54502bc28ac935605e74f271b2281bc63239f8937888d930d39917": {
       "processed": {
@@ -10437,8 +10186,8 @@
                 "clause_type": "hauptsatz",
                 "field_texts": {
                   "linke_klammer": "wohne",
-                  "mittelfeld": "",
-                  "nachfeld": "ich in Berlin und lerne Deutsch an einer Sprachschule.",
+                  "mittelfeld": "ich in Berlin und lerne Deutsch an einer Sprachschule.",
+                  "nachfeld": "",
                   "rechte_klammer": "",
                   "vorfeld": "Jetzt"
                 },
@@ -10463,8 +10212,7 @@
                     "verb_form": "Fin"
                   }
                 ],
-                "mittelfeld": [],
-                "nachfeld": [
+                "mittelfeld": [
                   {
                     "case": "Nom",
                     "dep": "sb",
@@ -10656,6 +10404,7 @@
                     "verb_form": ""
                   }
                 ],
+                "nachfeld": [],
                 "rechte_klammer": [],
                 "sentence_type": "V2",
                 "vorfeld": [
@@ -10823,8 +10572,8 @@
               "clause_type": "auto",
               "field_texts": {
                 "linke_klammer": "wohne",
-                "mittelfeld": "",
-                "nachfeld": "ich in Berlin und lerne Deutsch an einer Sprachschule.",
+                "mittelfeld": "ich in Berlin und lerne Deutsch an einer Sprachschule.",
+                "nachfeld": "",
                 "rechte_klammer": "",
                 "vorfeld": "Jetzt"
               },
@@ -10849,8 +10598,7 @@
                   "verb_form": "Fin"
                 }
               ],
-              "mittelfeld": [],
-              "nachfeld": [
+              "mittelfeld": [
                 {
                   "case": "Nom",
                   "dep": "sb",
@@ -11042,6 +10790,7 @@
                   "verb_form": ""
                 }
               ],
+              "nachfeld": [],
               "rechte_klammer": [],
               "sentence_type": "V2",
               "vorfeld": [
@@ -11107,8 +10856,8 @@
                     "clause_type": "hauptsatz",
                     "field_texts": {
                       "linke_klammer": "esse",
-                      "mittelfeld": "",
-                      "nachfeld": "ein Brötchen und fahre mit der U-Bahn zum Deutschkurs",
+                      "mittelfeld": "ein Brötchen und fahre mit der U-Bahn zum Deutschkurs",
+                      "nachfeld": "",
                       "rechte_klammer": "",
                       "vorfeld": ""
                     },
@@ -11133,8 +10882,7 @@
                         "verb_form": "Fin"
                       }
                     ],
-                    "mittelfeld": [],
-                    "nachfeld": [
+                    "mittelfeld": [
                       {
                         "case": "Nom",
                         "dep": "nk",
@@ -11307,6 +11055,7 @@
                         "verb_form": ""
                       }
                     ],
+                    "nachfeld": [],
                     "rechte_klammer": [],
                     "sentence_type": "V1",
                     "vorfeld": []
@@ -11354,8 +11103,8 @@
                 "clause_type": "hauptsatz",
                 "field_texts": {
                   "linke_klammer": "esse",
-                  "mittelfeld": "",
-                  "nachfeld": "ein Brötchen und fahre mit der U-Bahn zum Deutschkurs.",
+                  "mittelfeld": "ein Brötchen und fahre mit der U-Bahn zum Deutschkurs.",
+                  "nachfeld": "",
                   "rechte_klammer": "",
                   "vorfeld": "Jeden Morgen trinke ich einen Kaffee,"
                 },
@@ -11380,8 +11129,7 @@
                     "verb_form": "Fin"
                   }
                 ],
-                "mittelfeld": [],
-                "nachfeld": [
+                "mittelfeld": [
                   {
                     "case": "Nom",
                     "dep": "nk",
@@ -11573,6 +11321,7 @@
                     "verb_form": ""
                   }
                 ],
+                "nachfeld": [],
                 "rechte_klammer": [],
                 "sentence_type": "V2",
                 "vorfeld": [
@@ -11920,8 +11669,8 @@
               "clause_type": "auto",
               "field_texts": {
                 "linke_klammer": "esse",
-                "mittelfeld": "",
-                "nachfeld": "ein Brötchen und fahre mit der U-Bahn zum Deutschkurs.",
+                "mittelfeld": "ein Brötchen und fahre mit der U-Bahn zum Deutschkurs.",
+                "nachfeld": "",
                 "rechte_klammer": "",
                 "vorfeld": "Jeden Morgen trinke ich einen Kaffee,"
               },
@@ -11946,8 +11695,7 @@
                   "verb_form": "Fin"
                 }
               ],
-              "mittelfeld": [],
-              "nachfeld": [
+              "mittelfeld": [
                 {
                   "case": "Nom",
                   "dep": "nk",
@@ -12139,6 +11887,7 @@
                   "verb_form": ""
                 }
               ],
+              "nachfeld": [],
               "rechte_klammer": [],
               "sentence_type": "V2",
               "vorfeld": [
@@ -12310,8 +12059,8 @@
                 "clause_type": "hauptsatz",
                 "field_texts": {
                   "linke_klammer": "macht",
-                  "mittelfeld": "",
-                  "nachfeld": "viel Spaß.",
+                  "mittelfeld": "viel Spaß.",
+                  "nachfeld": "",
                   "rechte_klammer": "",
                   "vorfeld": "Der Unterricht"
                 },
@@ -12336,8 +12085,7 @@
                     "verb_form": "Fin"
                   }
                 ],
-                "mittelfeld": [],
-                "nachfeld": [
+                "mittelfeld": [
                   {
                     "case": "",
                     "dep": "nk",
@@ -12396,6 +12144,7 @@
                     "verb_form": ""
                   }
                 ],
+                "nachfeld": [],
                 "rechte_klammer": [],
                 "sentence_type": "V2",
                 "vorfeld": [
@@ -12516,8 +12265,8 @@
               "clause_type": "auto",
               "field_texts": {
                 "linke_klammer": "macht",
-                "mittelfeld": "",
-                "nachfeld": "viel Spaß.",
+                "mittelfeld": "viel Spaß.",
+                "nachfeld": "",
                 "rechte_klammer": "",
                 "vorfeld": "Der Unterricht"
               },
@@ -12542,8 +12291,7 @@
                   "verb_form": "Fin"
                 }
               ],
-              "mittelfeld": [],
-              "nachfeld": [
+              "mittelfeld": [
                 {
                   "case": "",
                   "dep": "nk",
@@ -12602,6 +12350,7 @@
                   "verb_form": ""
                 }
               ],
+              "nachfeld": [],
               "rechte_klammer": [],
               "sentence_type": "V2",
               "vorfeld": [
@@ -12682,13 +12431,13 @@
                 61
               ],
               "topology": {
-                "bracket_structure": "Einfache Verbklammer",
+                "bracket_structure": "Konjunktiv-Klammer (Irrealis / Höflichkeit)",
                 "clause_type": "hauptsatz",
                 "field_texts": {
                   "linke_klammer": "gehe",
-                  "mittelfeld": "",
-                  "nachfeld": "ich in den Supermarkt und kaufe frisches Obst und Brot.",
-                  "rechte_klammer": "",
+                  "mittelfeld": "ich in den Supermarkt und",
+                  "nachfeld": "frisches Obst und Brot.",
+                  "rechte_klammer": "kaufe",
                   "vorfeld": "Am Nachmittag"
                 },
                 "linke_klammer": [
@@ -12712,8 +12461,7 @@
                     "verb_form": "Fin"
                   }
                 ],
-                "mittelfeld": [],
-                "nachfeld": [
+                "mittelfeld": [
                   {
                     "case": "Nom",
                     "dep": "sb",
@@ -12808,26 +12556,9 @@
                     "tense": "",
                     "text": "und",
                     "verb_form": ""
-                  },
-                  {
-                    "case": "",
-                    "dep": "cj",
-                    "gender": "",
-                    "head_id": 55,
-                    "head_text": "und",
-                    "id": 56,
-                    "is_punct": false,
-                    "is_space": false,
-                    "lemma": "kaufen",
-                    "mood": "Sub",
-                    "number": "Sing",
-                    "person": "3",
-                    "pos": "VERB",
-                    "tag": "VVFIN",
-                    "tense": "Pres",
-                    "text": "kaufe",
-                    "verb_form": "Fin"
-                  },
+                  }
+                ],
+                "nachfeld": [
                   {
                     "case": "Acc",
                     "dep": "nk",
@@ -12924,7 +12655,27 @@
                     "verb_form": ""
                   }
                 ],
-                "rechte_klammer": [],
+                "rechte_klammer": [
+                  {
+                    "case": "",
+                    "dep": "cj",
+                    "gender": "",
+                    "head_id": 55,
+                    "head_text": "und",
+                    "id": 56,
+                    "is_punct": false,
+                    "is_space": false,
+                    "lemma": "kaufen",
+                    "mood": "Sub",
+                    "number": "Sing",
+                    "person": "3",
+                    "pos": "VERB",
+                    "tag": "VVFIN",
+                    "tense": "Pres",
+                    "text": "kaufe",
+                    "verb_form": "Fin"
+                  }
+                ],
                 "sentence_type": "V2",
                 "vorfeld": [
                   {
@@ -13128,13 +12879,13 @@
               }
             ],
             "topology": {
-              "bracket_structure": "Einfache Verbklammer",
+              "bracket_structure": "Konjunktiv-Klammer (Irrealis / Höflichkeit)",
               "clause_type": "auto",
               "field_texts": {
                 "linke_klammer": "gehe",
-                "mittelfeld": "",
-                "nachfeld": "ich in den Supermarkt und kaufe frisches Obst und Brot.",
-                "rechte_klammer": "",
+                "mittelfeld": "ich in den Supermarkt und",
+                "nachfeld": "frisches Obst und Brot.",
+                "rechte_klammer": "kaufe",
                 "vorfeld": "Am Nachmittag"
               },
               "linke_klammer": [
@@ -13158,8 +12909,7 @@
                   "verb_form": "Fin"
                 }
               ],
-              "mittelfeld": [],
-              "nachfeld": [
+              "mittelfeld": [
                 {
                   "case": "Nom",
                   "dep": "sb",
@@ -13254,26 +13004,9 @@
                   "tense": "",
                   "text": "und",
                   "verb_form": ""
-                },
-                {
-                  "case": "",
-                  "dep": "cj",
-                  "gender": "",
-                  "head_id": 55,
-                  "head_text": "und",
-                  "id": 56,
-                  "is_punct": false,
-                  "is_space": false,
-                  "lemma": "kaufen",
-                  "mood": "Sub",
-                  "number": "Sing",
-                  "person": "3",
-                  "pos": "VERB",
-                  "tag": "VVFIN",
-                  "tense": "Pres",
-                  "text": "kaufe",
-                  "verb_form": "Fin"
-                },
+                }
+              ],
+              "nachfeld": [
                 {
                   "case": "Acc",
                   "dep": "nk",
@@ -13370,7 +13103,27 @@
                   "verb_form": ""
                 }
               ],
-              "rechte_klammer": [],
+              "rechte_klammer": [
+                {
+                  "case": "",
+                  "dep": "cj",
+                  "gender": "",
+                  "head_id": 55,
+                  "head_text": "und",
+                  "id": 56,
+                  "is_punct": false,
+                  "is_space": false,
+                  "lemma": "kaufen",
+                  "mood": "Sub",
+                  "number": "Sing",
+                  "person": "3",
+                  "pos": "VERB",
+                  "tag": "VVFIN",
+                  "tense": "Pres",
+                  "text": "kaufe",
+                  "verb_form": "Fin"
+                }
+              ],
               "sentence_type": "V2",
               "vorfeld": [
                 {
@@ -13434,15 +13187,15 @@
           "recommended_level": "A1",
           "word_count": 55
         },
-        "version": "3.6.0"
+        "version": "3.6.1"
       },
       "text_hash": "e2010c870b54502bc28ac935605e74f271b2281bc63239f8937888d930d39917",
-      "version": "3.6.0"
+      "version": "3.6.1"
     }
   },
-  "generated_at": "2026-11-08T00:02:01",
+  "generated_at": "2026-12-17T01:31:08",
   "model": "de_core_news_sm",
-  "processed_json_version": "3.6.0",
+  "processed_json_version": "3.6.1",
   "runtime": "spaCy 3.8.18 + de_core_news_sm",
   "schema": "preset-processed/v1"
 }

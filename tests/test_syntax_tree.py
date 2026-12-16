@@ -84,6 +84,41 @@ def test_analyze_sentence_topology_preposed_subclause():
     assert "spazieren" in res["field_texts"]["rechte_klammer"]
 
 
+def test_topology_in_later_sentence_uses_document_token_indices():
+    nlp = get_spacy_nlp()
+    doc = nlp("Das ist ein Test. Das ist auch ein Test. Sie hat das Buch gelesen.")
+    sentence = list(doc.sents)[-1]
+    assert sentence.start >= len(sentence)
+
+    fields = analyze_sentence_topology(sentence)["field_texts"]
+    assert fields["linke_klammer"] == "hat"
+    assert fields["mittelfeld"] == "das Buch"
+    assert fields["rechte_klammer"] == "gelesen"
+
+
+def test_homeoffice_example_keeps_main_subject_before_extraposed_infinitive():
+    nlp = get_spacy_nlp()
+    text = (
+        "Obwohl das Arbeiten von zu Hause aus die Vereinbarkeit von Beruf und Familie erleichtert, "
+        "stehen viele Beschäftigte vor der Herausforderung, klare Grenzen zwischen Arbeit und Freizeit zu ziehen."
+    )
+
+    # The same sentence must split identically in isolation and inside an article.
+    for source in (text, "Das ist ein Test. Das ist auch ein Test. " + text):
+        fields = build_clause_tree(list(nlp(source).sents)[-1])["topology"]["field_texts"]
+        assert fields["vorfeld"].startswith("Obwohl das Arbeiten")
+        assert fields["linke_klammer"] == "stehen"
+        assert fields["mittelfeld"] == "viele Beschäftigte vor der Herausforderung"
+        assert fields["rechte_klammer"] == ""
+        assert fields["nachfeld"].strip(" ,.") == "klare Grenzen zwischen Arbeit und Freizeit zu ziehen"
+
+
+def test_prepositional_zu_in_list_does_not_start_nachfeld():
+    fields = analyze_sentence_topology("Er arbeitet im Büro, zu Hause und im Zug.")["field_texts"]
+    assert "zu Hause" in fields["mittelfeld"]
+    assert fields["nachfeld"] == ""
+
+
 def test_analyze_sentence_topology_passive_modal():
     sent = "Die Arbeit muss bis morgen früh erledigt werden."
     res = analyze_sentence_topology(sent)
