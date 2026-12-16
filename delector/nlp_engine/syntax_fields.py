@@ -75,6 +75,49 @@ def find_main_finite_verb(tokens: List[Token]) -> Tuple[bool, Optional[Token]]:
     return has_main_finite_verb, main_fin_candidate
 
 
+def embedded_relative_end(tokens: List[Token], marker_index: int, finite: Optional[Token]) -> Optional[int]:
+    """Return the closing comma ID only for a relative with a continuing main clause."""
+    if finite is None:
+        return None
+
+    marker = tokens[marker_index]
+    relative = next((head for head in marker.ancestors if head.dep_ in ("rc", "re")), None)
+    if relative is None or relative.i <= marker.i or relative.head.i >= marker.i:
+        return None
+
+    close = next(
+        (idx for idx, token in enumerate(tokens) if token.i > relative.i and token.text == ","),
+        None,
+    )
+    if close is None:
+        return None
+
+    tail: List[Token] = []
+    for token in tokens[close + 1 :]:
+        if token.is_punct:
+            break
+        if not token.is_space:
+            tail.append(token)
+    if not tail or tail[0].tag_ in ("KON", "KOUS", "KOUI", "PRELS", "PRELAT"):
+        return None
+
+    # Main-clause material can attach directly to the finite verb, or to its
+    # non-finite predicate after the comma. Do not count the relative subtree.
+    resumes_main_clause = any(
+        token.head == finite
+        or (
+            token.head.i > tokens[close].i
+            and token.head.tag_ in ("VVPP", "VAPP", "VVINF", "VAINF", "VMINF")
+            and token.head.head == finite
+        )
+        for token in tail
+    )
+    # The German model sometimes attaches a final separable particle to the
+    # earlier relative verb despite the closing comma (e.g. "... wohnt, morgen an").
+    resumes_with_particle = finite.tag_ == "VVFIN" and tail[-1].tag_ == "PTKVZ"
+    return tokens[close].i if resumes_main_clause or resumes_with_particle else None
+
+
 def starts_extraposed_infinitive(tokens_after_comma: List[Token]) -> bool:
     """Recognize a comma-delimited zu-infinitive even if nouns precede the verb."""
     if not tokens_after_comma:

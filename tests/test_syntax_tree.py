@@ -2,6 +2,8 @@
 Unit Tests for DeLector v3.5.0 German Syntax Tree & Topological Field Engine (syntax_tree.py)
 """
 
+import pytest
+
 from delector.nlp_engine.syntax_tree import (
     analyze_sentence_topology,
     analyze_syntax_tree,
@@ -128,6 +130,44 @@ def test_analyze_sentence_topology_passive_modal():
     assert res["field_texts"]["linke_klammer"] == "muss"
     assert "erledigt" in res["field_texts"]["rechte_klammer"]
     assert "Passiv" in res["bracket_structure"] or "Modalverb" in res["bracket_structure"]
+
+
+@pytest.mark.parametrize(
+    "embedded, postposed, right_bracket, inner",
+    [
+        (
+            "Ich habe den Mann, der nebenan wohnt, gestern gesehen.",
+            "Ich habe gestern den Mann gesehen, der nebenan wohnt.",
+            "gesehen",
+            "der nebenan wohnt",
+        ),
+        (
+            "Ich rufe den Mann, der nebenan wohnt, morgen an.",
+            "Ich rufe morgen den Mann an, der nebenan wohnt.",
+            "an",
+            "der nebenan wohnt",
+        ),
+        (
+            "Ich habe den Mann, mit dem ich gestern gesprochen habe, heute gesehen.",
+            "Ich habe heute den Mann gesehen, mit dem ich gestern gesprochen habe.",
+            "gesehen",
+            "mit dem ich gestern gesprochen habe",
+        ),
+    ],
+)
+def test_relative_in_mittelfeld_does_not_hide_matrix_right_bracket(embedded, postposed, right_bracket, inner):
+    # A later sentence uses document-relative token IDs, just like the reader.
+    nlp = get_spacy_nlp()
+    fields = ("vorfeld", "linke_klammer", "mittelfeld", "rechte_klammer", "nachfeld")
+    for sentence, relative_field in [(embedded, "mittelfeld"), (postposed, "nachfeld")]:
+        span = list(nlp("Einleitung. " + sentence).sents)[-1]
+        for topology in (analyze_sentence_topology(span), build_clause_tree(span)["topology"]):
+            assert topology["field_texts"]["rechte_klammer"] == right_bracket
+            assert inner in topology["field_texts"][relative_field]
+            if sentence == embedded:
+                assert topology["field_texts"]["nachfeld"] == "."
+                assert topology["field_texts"]["mittelfeld"].endswith(("gestern", "morgen", "heute"))
+            assert [token["text"] for field in fields for token in topology[field]] == [t.text for t in span]
 
 
 def test_analyze_sentence_topology_extraposed_nachfeld():

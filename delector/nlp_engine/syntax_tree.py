@@ -25,6 +25,7 @@ from .syntax_fields import (
     build_topology_result,
     detect_bracket_structure,
     detect_clause_type,
+    embedded_relative_end,
     filter_non_punct_tokens,
     find_main_finite_verb,
     starts_extraposed_infinitive,
@@ -290,8 +291,11 @@ def analyze_sentence_topology(
         # Identify boundary of any following extraposed subordinate clause
         # spaCy Token.i is document-relative, including for a later sentence.
         extraposed_start_id = tokens[-1].i + 1
+        embedded_relative_ids: set[int] = set()
         for idx, t in enumerate(tokens):
             if fin_verb and t.i <= fin_verb.i:
+                continue
+            if t.i in embedded_relative_ids:
                 continue
             if t.text == "," and idx + 1 < len(tokens):
                 next_tok = tokens[idx + 1]
@@ -310,6 +314,15 @@ def analyze_sentence_topology(
                     if tok2.tag_ in ("PRELS", "PRELAT") or tok2.text.lower() in RELATIVE_PRONOUNS:
                         is_extraposed = True
 
+                relative_idx = idx + 1
+                if next_tok.tag_ in ("APPR", "APPRART") and idx + 2 < len(tokens):
+                    relative_idx += 1
+                if tokens[relative_idx].tag_ in ("PRELS", "PRELAT"):
+                    close = embedded_relative_end(tokens, relative_idx, fin_verb)
+                    if close is not None:
+                        embedded_relative_ids.update(range(t.i + 1, close + 1))
+                        continue
+
                 if is_extraposed or starts_extraposed_infinitive(tokens[idx + 1 :]):
                     extraposed_start_id = t.i
                     break
@@ -320,7 +333,7 @@ def analyze_sentence_topology(
         rk_elements: List[Token] = []
         if fin_verb:
             for t in tokens:
-                if t.i <= fin_verb.i or t.i >= extraposed_start_id:
+                if t.i <= fin_verb.i or t.i >= extraposed_start_id or t.i in embedded_relative_ids:
                     continue
                 if t.tag_ == "PTKVZ" or t.dep_ in ("svp", "compound:prt"):
                     rk_elements.append(t)

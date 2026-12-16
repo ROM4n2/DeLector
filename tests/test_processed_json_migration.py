@@ -161,6 +161,28 @@ def test_old_version_triggers_recompute_backs_up_and_keeps_raw_text(
     assert backups[0]["processed_version"] == OLD_VERSION
 
 
+def test_reader_recomputes_previous_embedded_relative_and_preserves_source(db_paths: str) -> None:
+    db = db_paths
+    init_db(db)
+    text = "Eine Einleitung. Ich habe den Mann, der nebenan wohnt, gestern gesehen."
+    previous = _old_payload(version="3.6.1")
+    aid = _insert(db, text, previous)
+
+    response = _client().get(f"/api/articles/{aid}")
+    assert response.status_code == 200, response.text
+    payload = response.json()
+    assert payload["version"] == CURRENT
+    sentence = payload["sentences"][1]
+    for topology in (sentence["topology"], sentence["clause_tree"]["topology"]):
+        fields = topology["field_texts"]
+        assert fields["mittelfeld"] == "den Mann, der nebenan wohnt, gestern"
+        assert fields["rechte_klammer"] == "gesehen"
+        assert fields["nachfeld"] == "."
+
+    assert _row(db, aid)["raw_text"] == text
+    assert _backup_rows(db)[0]["processed_json"] == previous
+
+
 def test_current_version_does_not_recompute(db_paths: str, monkeypatch: pytest.MonkeyPatch) -> None:
     db = db_paths
     init_db(db)

@@ -27,7 +27,8 @@ from .syntax_tree import analyze_sentence_topology, build_clause_tree, split_sen
 # 版本号 ⇒ 惰性迁移认不出它们。升版本号让这些行在**首次打开时**按需重算（不在启动路径
 # 全量重算）。覆盖前旧结果快照进 processed_json_backup，回退见 tools/recompute_processed.py。
 # 3.6.1: refresh cached topology after fixing sentence offsets and extraposed infinitives.
-PROCESSED_JSON_VERSION = "3.6.1"
+# 3.6.2: refresh the cached placement of embedded relative clauses.
+PROCESSED_JSON_VERSION = "3.6.2"
 
 
 # ── 模型加载兼容入口（实现已迁至 `model_loader`，此处只做转发）────────────────────
