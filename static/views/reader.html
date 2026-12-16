@@ -1,12 +1,13 @@
     <!-- ── View 2: Reader Workspace ───────────────────────────── -->
     <main id="view-reader" class="view">
       <div class="reader-topbar">
-        <button class="btn btn-ghost" onclick="show('home')">← 返回文库</button>
+        <div class="reader-heading-line">
+          <button type="button" class="reader-back" onclick="show('home')">← 阅读目录</button>
+          <span id="reader-meta-badge" class="mini-level-badge" hidden></span>
+        </div>
         <h2 id="reader-title"></h2>
-        <div class="reader-controls">
-          <div id="reader-meta-badge" class="mini-level-badge mini-level-A1">
-            A1 推荐
-          </div>
+        <p class="reader-guide">点正文中的词查释义，在侧栏切换「句法」看整句，也可以把词加入复习。</p>
+        <div class="reader-controls" role="group" aria-label="阅读工具">
           <button
             id="btn-reader-play"
             class="btn btn-dark"

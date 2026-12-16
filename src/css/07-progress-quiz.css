@@ -2146,11 +2146,7 @@
 
   /* Reader Topbar & Controls on Mobile */
   .reader-topbar {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 0.5rem !important;
-    align-items: center !important;
-    justify-content: space-between !important;
+    gap: 0.4rem;
   }
 
   #reader-title {

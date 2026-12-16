@@ -67,13 +67,13 @@ def test_index_encounter_view_has_add_form_entry():
 
 
 def test_index_home_view_has_encounter_entry():
-    """德语文库 (view-home) 内必须有进入遇见区的入口卡。"""
+    """文库里必须有带可见名称、能打开遇见区的原生按钮。"""
     home = _view_home_markup()
-    assert "遇见区" in home
-    assert "i+1 短文" in home
-    # 入口必须真正触发 show('encounter')
-    assert "show('encounter')" in home
-    # 该入口标记确实落在 view-home 之内，而非顶层 nav（nav 不带遇见区入口）
+    entry = re.search(
+        r"""<button\b[^>]*\bonclick="show\('encounter'\)"[^>]*>([^<]*遇见区[^<]*)""",
+        home,
+    )
+    assert entry is not None, "文库缺少打开遇见区的具名按钮"
     assert 'id="view-home"' in home
 
 
