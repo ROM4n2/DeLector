@@ -613,6 +613,20 @@ const tipRe = /<div class="reader-state-tip" role="status">([^<]*)<\/div>/;
   check('M3-变异：去掉消费后提示消失', mutated && !!m3 && !tipRe.test(m3.html),
     mutated ? JSON.stringify(m3) : '变异锚点缺失（staleTip 修复不在源码里，探针失效）');
 }
+// ④ 重算失败：显示旧结果但明确标记，用户主动重试。
+{
+  const failed = await renderArticle(sandbox(READER), { processed_upgrade_failed: true });
+  const both = await renderArticle(sandbox(READER), { processed_upgrade_failed: true, processed_stale: true });
+  const fresh = await renderArticle(sandbox(READER), { processed_upgrade_failed: false });
+  check('P4-重算失败时保留文章并显示重试',
+    failed.html.includes('重算失败') && failed.html.includes('旧解析') &&
+    failed.html.includes('onclick="openReader(1)"') && failed.title === 'Echter Titel 1' &&
+    failed.calls === 1, JSON.stringify(failed));
+  check('N4-失败优先于过期提示且新结果不显示失败',
+    both.html.includes('重算失败') && !both.html.includes('分词正在升级') &&
+    !fresh.html.includes('重算失败') && !fresh.html.includes('重试解析'),
+    JSON.stringify({ both, fresh }));
+}
 console.log(JSON.stringify({ cases, failures: cases.filter((c) => !c.ok).length }));
 """
 
@@ -664,4 +678,12 @@ def test_t13_processed_stale_shows_visible_hint() -> None:
         "P3-processed_stale显示分词升级提示且不自动重拉",
         "N3-无processed_stale不显示提示",
         "M3-变异：去掉消费后提示消失",
+    ))
+
+
+def test_reader_upgrade_failure_displays_older_parse_and_retry() -> None:
+    """Cache recomputation failure must not look like a fresh parse."""
+    _assert_t13_group(_run_t13_probe(), (
+        "P4-重算失败时保留文章并显示重试",
+        "N4-失败优先于过期提示且新结果不显示失败",
     ))
