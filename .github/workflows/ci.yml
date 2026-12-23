@@ -269,6 +269,7 @@ jobs:
       # 判据用 steps.filter.outcome（continue-on-error 改写前的**真实**结果），而非 conclusion：
       # 过滤步失败时 outcome='failure'，但 conclusion 会被 continue-on-error 改写成 'success'。
       packaging: ${{ steps.filter.outcome == 'success' && steps.filter.outputs.packaging || 'true' }}
+      python_api: ${{ steps.filter.outcome == 'success' && steps.filter.outputs.python_api || 'true' }}
     steps:
       # MUST 先检出**全历史**（fetch-depth: 0）：dorny/paths-filter 在 push 事件下要以
       # github.event.before 为基线做 git diff；checkout 默认浅克隆（fetch-depth: 1）时基线提交
@@ -311,6 +312,39 @@ jobs:
               - '.github/workflows/build-release.yml'
               # 改闸自己的定义也要重跑闸 —— 否则「接线被改坏」这件事只能等下次真正的打包面变更才暴露
               - '.github/workflows/ci.yml'
+            python_api:
+              - 'requirements.txt'
+              - 'requirements.lock.txt'
+              - '.github/workflows/ci.yml'
+              - 'tests/test_server_health.py'
+              - 'tests/test_server_packaging.py'
+              - 'tests/test_server_ai_polish.py'
+
+  python310-api-compat:
+    name: Python 3.10 API compatibility
+    needs: windows-smoke-changes
+    if: needs.windows-smoke-changes.outputs.python_api == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.10"
+          cache: "pip"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+      - name: Install source dependencies on minimum supported Python
+        run: python -m pip install -r requirements.txt
+      - name: Exercise registered routes, health and streaming cancellation
+        env:
+          DELECTOR_DATA_DIR: ${{ runner.temp }}/delector-python310
+        run: >-
+          python -m pytest -q
+          tests/test_server_packaging.py::test_register_routes_covers_every_module_in_routes_package
+          tests/test_server_health.py::test_health_endpoint_ok_when_db_usable
+          tests/test_server_ai_polish.py::test_ai_polish_stream_cancels_loop_when_starlette_listener_preempts
 
   windows-portable-smoke:
     name: Windows Portable Smoke (build + 真启闸)
