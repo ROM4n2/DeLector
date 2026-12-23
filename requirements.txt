@@ -18,6 +18,8 @@ fastapi==0.162.2
 starlette==1.10.0
 uvicorn>=0.54.0
 spacy>=3.8.18
+# spaCy transitive dependency: test the same pinned version as the lock.
+smart-open==10.0.6
 httpx>=0.29.0
 genanki>=0.13.1
 pytest>=9.2.0
