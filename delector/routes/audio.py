@@ -8,6 +8,7 @@ import hashlib
 import logging
 import os
 import re
+import tempfile
 from typing import Any, AsyncIterator, Dict, List, Optional
 
 import httpx
@@ -57,58 +58,79 @@ async def generate_edge_tts_audio(text: str, voice: str = "de-DE-KatjaNeural", r
     if os.path.exists(cache_file) and os.path.getsize(cache_file) > 100:
         return cache_file
 
-    try:
+    # 隔离每次合成的暂存路径：同一 cache key 的并发请求也不会读到流式写入中的半成品。
+    # 目录在缓存所在文件系统内，裁剪器只处理顶层文件，不会删除尚在写入的暂存音频。
+    with tempfile.TemporaryDirectory(prefix=".tts-", dir=AUDIO_CACHE_DIR) as staging_dir:
+        staged_file = os.path.join(staging_dir, "speech.mp3")
         try:
-            import edge_tts
+            await _synthesize_primary(clean_text, voice, rate, staged_file)
+        except Exception:
+            await _synthesize_fallback(clean_text, staged_file)
+            honored = False
+        else:
+            honored = True
 
-            communicate = edge_tts.Communicate(clean_text, voice=voice, rate=rate)
-            await communicate.save(cache_file)
-        except ImportError:
-            # Android/Chaquopy 没有 edge_tts 的 wheel（aiohttp 等依赖缺）→ 用 stdlib 版客户端
-            # （services.tts 复刻同一 WebSocket+Sec-MS-GEC 协议，零依赖；原名 edge_tts_mini）
-            from delector.services import tts as edge_tts_mini
+        # 等待网络时，同 key 的另一请求可能已完整发布。保留它的音频与标记，
+        # 不因后完成的请求覆盖缓存，也避免 Windows 正在播放的文件无法替换。
+        if os.path.exists(cache_file) and os.path.getsize(cache_file) > 100:
+            return cache_file
 
-            audio_data = await asyncio.to_thread(edge_tts_mini.synthesize, clean_text, voice, rate)
-            with open(cache_file, "wb") as f:
-                f.write(audio_data)
-    except Exception:
-        # Multi-provider pure-Python httpx fallback (accessible in mainland China)
-        from urllib.parse import quote
+        # 完整合成返回后才原子发布，失败/取消由上下文清除暂存。
+        # 标记与音频更换之间没有 await，避免同一事件循环内读到不一致的语音归属。
+        if honored:
+            if os.path.exists(no_voice_marker):
+                os.remove(no_voice_marker)
+        else:
+            with open(no_voice_marker, "wb"):
+                pass
+        os.replace(staged_file, cache_file)
 
-        q = quote(clean_text[:250])
-        candidate_urls = [
-            f"https://dict.youdao.com/dictvoice?audio={q}&le=de",
-            f"https://fanyi.baidu.com/gettts?lan=de&text={q}&spd=3&source=web",
-            f"https://translate.google.com/translate_tts?ie=UTF-8&q={q}&tl=de&client=tw-ob",
-        ]
-        for tts_url in candidate_urls:
-            try:
-                async with httpx.AsyncClient(timeout=6.0) as client:
-                    resp = await client.get(
-                        tts_url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-                    )
-                    if resp.status_code == 200 and len(resp.content) > 200:
-                        with open(cache_file, "wb") as f:
-                            f.write(resp.content)
-                        # 这些公共 URL 不接受 voice 参数：留标记让响应头如实回报 0。
-                        with open(no_voice_marker, "wb"):
-                            pass
-                        _TTS_VOICE_HONORED.set(False)
-                        prune_audio_cache()
-                        return cache_file
-            except Exception as exc:
-                logging.getLogger("delector").warning("TTS fallback provider 失败：%s（%s）", tts_url, exc)
-                continue
-        # 兜底全部失败：固定文案上屏，内部异常只留服务端日志
-        logging.getLogger("delector").warning("TTS all providers failed", exc_info=True)
-        raise HTTPException(500, "语音合成失败，请稍后重试")
-
-    # 主路径（edge_tts 或 edge_tts_mini）成功：落地缓存后返回
-    if os.path.exists(no_voice_marker):
-        os.remove(no_voice_marker)  # 同一缓存 key 曾降级过，成功后清掉旧标记
-    _TTS_VOICE_HONORED.set(True)
+    _TTS_VOICE_HONORED.set(honored)
     prune_audio_cache()
     return cache_file
+
+
+async def _synthesize_primary(text: str, voice: str, rate: str, target: str) -> None:
+    try:
+        import edge_tts
+
+        communicate = edge_tts.Communicate(text, voice=voice, rate=rate)
+        await communicate.save(target)
+    except ImportError:
+        # Android/Chaquopy 没有 edge_tts 的 wheel（aiohttp 等依赖缺）→ stdlib 客户端。
+        from delector.services import tts as edge_tts_mini
+
+        audio_data = await asyncio.to_thread(edge_tts_mini.synthesize, text, voice, rate)
+        with open(target, "wb") as f:
+            f.write(audio_data)
+
+
+async def _synthesize_fallback(text: str, target: str) -> None:
+    # Multi-provider pure-Python httpx fallback (accessible in mainland China)
+    from urllib.parse import quote
+
+    q = quote(text[:250])
+    candidate_urls = [
+        f"https://dict.youdao.com/dictvoice?audio={q}&le=de",
+        f"https://fanyi.baidu.com/gettts?lan=de&text={q}&spd=3&source=web",
+        f"https://translate.google.com/translate_tts?ie=UTF-8&q={q}&tl=de&client=tw-ob",
+    ]
+    for tts_url in candidate_urls:
+        try:
+            async with httpx.AsyncClient(timeout=6.0) as client:
+                resp = await client.get(
+                    tts_url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+                )
+                if resp.status_code == 200 and len(resp.content) > 200:
+                    with open(target, "wb") as f:
+                        f.write(resp.content)
+                    return
+        except Exception as exc:
+            logging.getLogger("delector").warning("TTS fallback provider 失败：%s（%s）", tts_url, exc)
+            continue
+    # 兜底全部失败：固定文案上屏，内部异常只留服务端日志
+    logging.getLogger("delector").warning("TTS all providers failed", exc_info=True)
+    raise HTTPException(500, "语音合成失败，请稍后重试")
 
 
 _TTS_RATE_RE = re.compile(r"^[+-]\d+%$")
