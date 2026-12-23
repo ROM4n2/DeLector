@@ -202,6 +202,7 @@ SHARDS: dict[str, tuple[str, ...]] = {
         "tests/test_server_progress_quiz.py",
         "tests/test_server_wb_sync_rtc.py",
         "tests/test_silent_degradation_incidents.py",
+        "tests/test_tts_cache_publication.py",
         "tests/test_source_hygiene.py",
         "tests/test_spacy_unit_cost.py",
         "tests/test_start.py",
