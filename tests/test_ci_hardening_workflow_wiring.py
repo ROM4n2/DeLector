@@ -149,6 +149,10 @@ def test_python310_api_compat_runs_on_dependency_changes() -> None:
     assert setup["with"]["python-version"] == "3.10"
     install = next(step for step in steps if "pip install" in step.get("run", ""))
     exercise = next(step for step in steps if "pytest" in step.get("run", ""))
+    # The runner context is available in steps, not in jobs.<job_id>.env.
+    # A job-level expression prevents GitHub from creating any workflow jobs.
+    assert "DELECTOR_DATA_DIR" not in smoke.get("env", {})
+    assert exercise["env"]["DELECTOR_DATA_DIR"] == "${{ runner.temp }}/delector-python310"
     assert install["run"] == "python -m pip install -r requirements.txt"
     assert exercise["run"].split() == [
         "python", "-m", "pytest", "-q",

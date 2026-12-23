@@ -326,8 +326,6 @@ jobs:
     if: needs.windows-smoke-changes.outputs.python_api == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 8
-    env:
-      DELECTOR_DATA_DIR: ${{ runner.temp }}/delector-python310
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -340,6 +338,8 @@ jobs:
       - name: Install source dependencies on minimum supported Python
         run: python -m pip install -r requirements.txt
       - name: Exercise registered routes, health and streaming cancellation
+        env:
+          DELECTOR_DATA_DIR: ${{ runner.temp }}/delector-python310
         run: >-
           python -m pytest -q
           tests/test_server_packaging.py::test_register_routes_covers_every_module_in_routes_package
