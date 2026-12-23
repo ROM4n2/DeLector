@@ -16,7 +16,7 @@
 # typer 0.28 为 minor，本仓库只在工具脚本里用它做 CLI 参数解析（无 Typer app 注册面）。
 # FastAPI 0.162.6+ and Starlette 1.8+ require Python >=3.11.
 # Keep the source installation usable on Python 3.10; the desktop lock is for 3.11.
-fastapi==0.162.5
+fastapi==0.168.3
 starlette==1.7.0; python_version == "3.10"
 starlette==1.10.0; python_version >= "3.11"
 uvicorn>=0.54.0
