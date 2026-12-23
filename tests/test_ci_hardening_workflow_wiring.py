@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import yaml
 from _ci_hardening_support import (
     CI_WORKFLOW,
     COST_GUARD_SHARDS,
@@ -124,6 +125,38 @@ def test_ci_has_windows_smoke_job_gated_on_packaging_paths() -> None:
         "漏一项会让「只改该文件的 PR」不点亮冒烟 job —— 闸静默失效"
         "（本仓有过「正则永不命中」的教训）。"
     )
+
+
+def test_python310_api_compat_runs_on_dependency_changes() -> None:
+    """最低 Python 版本的真实依赖解析及 API 行为必须是独立可失败门禁。"""
+    jobs = yaml.safe_load(_read_guard_file(CI_WORKFLOW))["jobs"]
+    changes = jobs["windows-smoke-changes"]
+    detector = next(step for step in changes["steps"] if step.get("id") == "filter")
+    assert changes["outputs"]["python_api"] == (
+        "${{ steps.filter.outcome == 'success' && steps.filter.outputs.python_api || 'true' }}"
+    )
+    watched = yaml.safe_load(detector["with"]["filters"])["python_api"]
+    assert {"requirements.txt", "requirements.lock.txt", ".github/workflows/ci.yml"} <= set(watched)
+    smoke = jobs["python310-api-compat"]
+    assert smoke["needs"] == "windows-smoke-changes"
+    assert smoke["if"] == (
+        "needs.windows-smoke-changes.outputs.python_api == 'true' || github.event_name == 'workflow_dispatch'"
+    )
+    assert not smoke.get("continue-on-error", False)
+    steps = smoke["steps"]
+    assert all(not step.get("continue-on-error", False) for step in steps)
+    setup = next(step for step in steps if step.get("uses", "").startswith("actions/setup-python@"))
+    assert setup["with"]["python-version"] == "3.10"
+    install = next(step for step in steps if "pip install" in step.get("run", ""))
+    exercise = next(step for step in steps if "pytest" in step.get("run", ""))
+    assert install["run"] == "python -m pip install -r requirements.txt"
+    assert exercise["run"].split() == [
+        "python", "-m", "pytest", "-q",
+        "tests/test_server_packaging.py::test_register_routes_covers_every_module_in_routes_package",
+        "tests/test_server_health.py::test_health_endpoint_ok_when_db_usable",
+        "tests/test_server_ai_polish.py::test_ai_polish_stream_cancels_loop_when_starlette_listener_preempts",
+    ]
+    assert steps.index(setup) < steps.index(install) < steps.index(exercise)
 
 
 # ── 打包面检测步「失败不倒向红色」守卫（2026-10 master push 变红事故）──────────────

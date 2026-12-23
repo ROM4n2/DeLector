@@ -44,6 +44,10 @@
 
 **开发者 / 源码运行**：
 
+下方桌面开发布局与锁定清单使用 Python 3.11。Python 3.10 的源码/Web 后端环境请改用
+`uv venv --python 3.10` 和 `uv pip install -r requirements.txt`，不要使用 3.11 的 lock
+（部分精确锁定依赖不支持 3.10）；3.10 的 API 兼容冒烟由 CI 单独验证，桌面打包仍用 3.11。
+
 ```bash
 uv venv --python 3.11                    # 创建项目级 .venv（依赖不再装进全局解释器）
 uv pip install -r requirements.lock.txt  # 按锁定清单安装依赖（含桌面壳依赖）
